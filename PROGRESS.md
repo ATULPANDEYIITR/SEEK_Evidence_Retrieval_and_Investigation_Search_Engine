@@ -56,6 +56,6 @@ Updated: 2026-12-24
 
 ## Current GitHub state
 
-- `main`: `c7a25293705d46d9c54c1fb487bf29057b8ea1b8` (`docs: record end-to-end local smoke test`), with planning/progress documentation only.
+- `main`: planning/progress documentation only. The current branch head is the commit that records this progress update; read the branch head directly rather than keeping a self-referential SHA in this file.
 - `backup-before-agent`: original commit `94434de51603c94531cf4bf010eeb579b3a8f512`.
 - No application source commit, release tag, or deployment has been published.
