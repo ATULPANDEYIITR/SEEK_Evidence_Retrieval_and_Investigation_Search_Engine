@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>SEEK | Evidence Workspace</title>
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="SEEK home">
+        <span class="brand-mark">S</span>
+        <span><strong>SEEK</strong><small>Evidence workspace</small></span>
+      </a>
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav aria-label="Main navigation">
+        <a class="nav-link active" href="#overview">Overview</a>
+        <a class="nav-link" href="#evidence">Evidence library</a>
+        <a class="nav-link" href="#investigations">Investigations</a>
+        <a class="nav-link" href="#integrity">Integrity checks</a>
+      </nav>
+      <div class="sidebar-foot">
+        <span class="local-indicator"></span>
+        <div><strong>Local-first storage</strong><small>Your evidence stays on this machine.</small></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><span class="eyebrow">EVIDENCE INTELLIGENCE</span><h1>Investigation workspace</h1></div>
+        <div class="connection"><span class="status-dot"></span><span id="connection-label">Checking local service…</span></div>
+      </header>
+
+      <section id="overview" class="section-block">
+        <div class="section-heading"><div><span class="eyebrow">SITUATION OVERVIEW</span><h2>Workspace metrics</h2></div><button class="button button-quiet" id="refresh-button" type="button">Refresh data</button></div>
+        <div class="metric-grid">
+          <article class="metric-card"><span>Evidence records</span><strong id="metric-evidence">—</strong><small>Unique content fingerprints</small></article>
+          <article class="metric-card"><span>Investigations</span><strong id="metric-cases">—</strong><small>All registered case files</small></article>
+          <article class="metric-card"><span>Open investigations</span><strong id="metric-open">—</strong><small>Currently active casework</small></article>
+          <article class="metric-card"><span>Audit events</span><strong id="metric-audit">—</strong><small>Append-only activity history</small></article>
+        </div>
+      </section>
+
+      <section id="evidence" class="section-block two-column">
+        <article class="panel">
+          <div class="panel-heading"><div><span class="eyebrow">COLLECT</span><h2>Add evidence</h2></div><span class="panel-icon">＋</span></div>
+          <form id="evidence-form" class="form-stack">
+            <label>Evidence title<input name="title" maxlength="300" placeholder="Document or record title" required></label>
+            <label>Source reference<input name="source_name" maxlength="500" placeholder="Filename, reference or manual entry"></label>
+            <label>Tags<input name="tags" placeholder="comma, separated, tags"></label>
+            <label>Evidence text<textarea name="content" rows="6" maxlength="1048576" placeholder="Paste the text to preserve and index…" required></textarea></label>
+            <button class="button button-primary" type="submit">Store evidence</button>
+            <p class="form-hint">Text is stored locally. Duplicate content is detected using SHA-256.</p>
+          </form>
+        </article>
+
+        <article class="panel">
+          <div class="panel-heading"><div><span class="eyebrow">RETRIEVE</span><h2>Search evidence</h2></div><span class="panel-icon">⌕</span></div>
+          <form id="search-form" class="search-form">
+            <label class="sr-only" for="search-query">Search terms</label>
+            <input id="search-query" name="q" maxlength="200" placeholder="Search names, facts, phrases…" required>
+            <button class="button button-primary" type="submit">Search</button>
+          </form>
+          <div id="search-meta" class="result-meta">Search uses ranked full-text retrieval where SQLite FTS5 is available.</div>
+          <div id="search-results" class="result-list" aria-live="polite"><div class="empty-state">Enter a query to retrieve matching evidence.</div></div>
+        </article>
+      </section>
+
+      <section class="section-block panel">
+        <div class="panel-heading"><div><span class="eyebrow">RECENT INTAKE</span><h2>Evidence library</h2></div></div>
+        <div id="recent-evidence" class="result-list"><div class="empty-state">No evidence records have been added.</div></div>
+      </section>
+
+      <section id="investigations" class="section-block two-column">
+        <article class="panel">
+          <div class="panel-heading"><div><span class="eyebrow">CASEWORK</span><h2>Create investigation</h2></div><span class="panel-icon">◎</span></div>
+          <form id="case-form" class="form-stack">
+            <label>Investigation title<input name="title" maxlength="200" placeholder="Case title" required></label>
+            <label>Initial description<textarea name="description" rows="3" maxlength="5000" placeholder="Purpose, scope and initial context"></textarea></label>
+            <button class="button button-primary" type="submit">Create investigation</button>
+          </form>
+        </article>
+        <article class="panel">
+          <div class="panel-heading"><div><span class="eyebrow">REGISTER</span><h2>Recent investigations</h2></div><span class="panel-icon">≡</span></div>
+          <div id="case-list" class="case-list"><div class="empty-state">No investigations have been created.</div></div>
+        </article>
+      </section>
+
+      <section id="case-detail" class="section-block panel hidden" aria-live="polite">
+        <div class="panel-heading"><div><span class="eyebrow">CASE DETAILS</span><h2 id="detail-title">Investigation</h2><p id="detail-key" class="muted"></p></div><button class="button button-quiet" id="close-detail" type="button">Close</button></div>
+        <p id="detail-description"></p>
+        <div class="detail-grid"><div><h3>Linked evidence</h3><div id="detail-evidence" class="result-list"></div></div><div><h3>Investigation notes</h3><div id="detail-notes" class="note-list"></div></div></div>
+        <div class="detail-actions">
+          <form id="link-form" class="inline-form"><label for="link-evidence-id">Link evidence ID</label><input id="link-evidence-id" name="evidence_id" type="number" min="1" required><button class="button button-secondary" type="submit">Link evidence</button></form>
+          <form id="note-form" class="inline-form"><label for="note-body">Append note</label><textarea id="note-body" name="body" rows="2" maxlength="20000" required></textarea><button class="button button-secondary" type="submit">Add note</button></form>
+          <button class="button button-quiet" id="export-case" type="button">Export case package</button>
+        </div>
+      </section>
+
+      <section id="integrity" class="section-block panel integrity-panel">
+        <div class="panel-heading"><div><span class="eyebrow">TRUST AND TRACEABILITY</span><h2>Integrity verification</h2><p class="muted">Checks evidence content hashes, note fingerprints and the chained audit history.</p></div><button class="button button-secondary" id="verify-button" type="button">Run verification</button></div>
+        <div id="integrity-result" class="integrity-result">Verification has not been run in this session.</div>
+      </section>
+      <footer class="footer"><span>SEEK v2.0.0</span><span>Local-first · No telemetry · No external data transfer</span></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -1,57 +1,63 @@
-# SEEK Delivery Plan
+# SEEK Product and Engineering Roadmap
 
 ## Product direction
 
-SEEK (Evidence Retrieval and Investigation Search Engine) is a local-first evidence workspace for collecting text evidence, searching it quickly, organizing it into investigations, and retaining a transparent audit trail. The first release prioritizes reliable, explainable retrieval and safe local operation over external integrations or cloud services.
+SEEK is a local-first evidence workspace for collecting text evidence, searching it quickly, organizing it into investigations, and retaining a transparent audit trail. The Python application and SQLite database are the product core. The C++17 companion is limited to native diagnostics and build validation.
 
-## Definition of done
+## v2.0 implementation scope
 
-- [ ] A documented Python 3.11+ application starts locally with one command and binds to loopback by default.
-- [ ] Evidence can be ingested from supported text-based files and directly from the user interface.
-- [ ] Evidence is deduplicated by content hash and retains source metadata, timestamps, and tags.
-- [ ] Full-text search returns ranked, bounded results with useful snippets and deterministic behavior.
-- [ ] Investigations can be created, listed, and linked to evidence.
-- [ ] Evidence and investigation changes produce an append-only audit trail.
-- [ ] API input sizes, paths, pagination, and errors are validated; untrusted evidence is rendered as text.
-- [ ] Responsive, keyboard-accessible UI supports dashboard, search, evidence, and investigations.
-- [ ] Unit and integration tests cover core workflows, validation, storage, and API behavior.
-- [ ] CI installs the project, runs tests, and builds the native C++ companion.
-- [ ] README, CHANGELOG, PLAN, PROGRESS, and environment example are accurate.
-- [ ] A fresh local source snapshot can be installed, tested, and run using only the README.
-- [ ] No secrets, new paid services, visibility changes, or license changes are introduced.
+- [x] Python 3.11+ modular application with CLI.
+- [x] Local SQLite database initialization and schema versioning.
+- [x] UTF-8 ingestion for TXT, Markdown, CSV, JSON, HTML, XML and logs.
+- [x] SHA-256 content deduplication, source metadata and tags.
+- [x] Ranked full-text search using FTS5 and a fallback.
+- [x] Investigation creation, updates, evidence links, notes and timelines.
+- [x] Hash-linked audit events and integrity verification.
+- [x] Case export packages with manifest and file checksums.
+- [x] SQLite online backups.
+- [x] Bounded same-origin HTTP API, localhost default binding and responsive UI.
+- [x] Unit, extraction and HTTP integration tests.
+- [x] C++17 diagnostics companion and GitHub Actions CI.
+- [x] Setup, API, architecture, privacy and operations docs.
 
-## Milestones
+## Prioritized follow-on opportunities
 
-### M0 — Preserve and inspect
-- Verify repository identity, default branch, and write access.
-- Preserve the starting commit before edits.
-- Inspect source files, history, issues, pull requests, and workflows.
-- Record environment constraints and baseline behavior.
+1. Pluggable PDF/DOCX parsers with explicit dependency and file-size controls.
+2. OCR pipeline with provenance and extraction confidence labels.
+3. Original-file byte preservation alongside normalized searchable text.
+4. Evidence versioning and signed operator actions.
+5. External timestamping or immutable storage integration.
+6. More advanced search filters, facets and saved queries.
+7. Configurable ranking and relevance evaluation corpus.
+8. Evidence relationship graph and entity resolution.
+9. Duplicate/similarity detection beyond exact hashes.
+10. Structured provenance fields and source reliability assessments.
+11. Case access roles and per-user authentication for trusted network deployments.
+12. Encryption-at-rest key management and secure key rotation.
+13. Data retention, legal hold and controlled deletion workflows.
+14. Redaction and export disclosure controls.
+15. Bulk import with resumable jobs and quarantine handling.
+16. Malware scanning integration for untrusted file uploads.
+17. Audit log export, rotation and remote anchoring.
+18. Database migrations with rollback and schema compatibility tests.
+19. Load tests, query plans and larger corpus benchmarking.
+20. Browser accessibility and automated end-to-end UI testing.
+21. OpenAPI schema generation and contract testing.
+22. Container deployment profile with secret handling and persistent volumes.
+23. Observability metrics and structured application logs.
+24. Backup restore drills and disaster recovery runbooks.
+25. Optional API tokens and rate limiting for controlled integrations.
 
-### M1 — Reliable evidence core
-- Implement configuration, SQLite schema, migrations-on-start, evidence ingestion, hashing, deduplication, search, investigations, and audit events.
-- Provide CLI commands for initialization, ingestion, search, and serving.
-- Add unit/integration tests before expanding the interface.
+## Definition of done for v2.0
 
-### M2 — Investigation workspace UI
-- Add a polished responsive local UI with accessible navigation, dashboard metrics, evidence intake, search results, case management, and detail views.
-- Keep client rendering text-safe and API requests same-origin.
+- The application starts locally with one command and binds to loopback by default.
+- Evidence ingestion is bounded, validated, deduplicated and searchable.
+- Casework and audit operations are integrated with the database.
+- API and UI inputs are bounded and untrusted evidence is rendered as text.
+- Automated tests cover core and HTTP workflows.
+- CI builds the native companion and executes the Python test suite.
+- Documentation describes the actual implemented behavior and remaining limitations.
 
-### M3 — Security and operational readiness
-- Add bounded request handling, validation, safe static-file serving, security headers, predictable errors, and safe defaults.
-- Add CI, native C++ smoke utility checks, and environment configuration.
+## Explicit non-goals
 
-### M4 — Documentation and verification
-- Complete setup, usage, API, data model, privacy, deployment, and troubleshooting documentation.
-- Run all available checks against a locally reconstructed source snapshot.
-- Verify repository contents, commits, and CI status where available.
-- Report all environmental blockers; do not claim unavailable checks passed.
-
-## Prioritized risks and decisions
-
-1. **Local-first privacy:** bind to `127.0.0.1` by default; no telemetry, external calls, or hosted dependencies.
-2. **Evidence integrity:** keep the original submitted text, store SHA-256, and make duplicate ingestion idempotent.
-3. **Retrieval quality:** use SQLite FTS5 BM25 ranking with a safe parameterized fallback where FTS5 is unavailable.
-4. **Auditability:** record append-only events for evidence and investigation mutations; do not claim cryptographic chain-of-custody certification.
-5. **File handling:** support plain text, Markdown, CSV, JSON, HTML, and DOCX with standard-library extraction; PDF extraction is optional via `pypdf`.
-6. **Scope:** no external data connectors, user accounts, cloud hosting, collaborative access, or legal/evidentiary certification in this release.
+This release is not a hosted multi-tenant system, does not include external data connectors, and does not claim legal certification or cryptographically immutable evidence custody. Those require separate threat modeling and independent review.

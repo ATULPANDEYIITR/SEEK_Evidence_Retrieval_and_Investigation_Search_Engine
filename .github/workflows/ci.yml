@@ -1,0 +1,52 @@
+name: SEEK CI
+
+on:
+  push:
+    branches: [main, "feat/**"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: seek-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python-tests:
+    name: Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install package
+        run: python -m pip install --upgrade pip setuptools && python -m pip install .
+      - name: Compile Python modules
+        run: python -m compileall -q seek tests main.py
+      - name: Run test suite
+        run: python -m unittest discover -s tests -v
+
+  native-build:
+    name: C++17 diagnostics
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+      - name: Configure CMake
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+      - name: Build diagnostics
+        run: cmake --build build --config Release --parallel 2
+      - name: Run native tests
+        run: ctest --test-dir build --output-on-failure
+      - name: Check version command
+        run: ./build/seek-diagnostics --version
