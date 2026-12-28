@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "seek-evidence-workspace"
+version = "2.0.0"
+description = "A local-first evidence retrieval and investigation workspace"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Atul Pandey" }]
+keywords = ["evidence", "investigation", "retrieval", "sqlite", "audit"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Database",
+  "Topic :: Security",
+]
+
+[project.scripts]
+seek = "seek.cli:main"
+
+[tool.setuptools]
+packages = ["seek"]
+include-package-data = true
+
+[tool.setuptools.package-data]
+seek = ["web/*.html", "web/*.css", "web/*.js"]
+
+[tool.pytest.ini_options]
+addopts = "-ra"
+testpaths = ["tests"]

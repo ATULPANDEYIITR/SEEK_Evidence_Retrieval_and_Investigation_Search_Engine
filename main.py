@@ -1,10 +1,6 @@
-"""
-SEEK_Evidence_Retrieval_and_Investigation_Search_Engine
-"""
+"""Compatibility entry point for the SEEK CLI."""
 
-def main():
-    print("Project initialized successfully.")
-
+from seek.cli import main
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
