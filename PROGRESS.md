@@ -1,61 +1,67 @@
-# SEEK Progress Log
+# SEEK Development Progress
 
-Updated: 2026-12-24
+Updated: 2026-12-28
 
-## Completed locally
+## Repository baseline inspected
+
+- Default branch: `main`.
+- Starting main commit: `2b273095bf705f9778a5a90c449ac0c35514a88d`.
+- `main` contained seven tracked files: `.gitignore`, `CMakeLists.txt`, `PLAN.md`, `PROGRESS.md`, `README.md`, `main.cpp`, and `main.py`.
+- The `backup-before-agent` branch contains the original five-file starter project.
+- No application backend, database schema, frontend, automated tests, or GitHub Actions workflow was present in the inspected `main` tree.
+- No open pull requests were returned by GitHub.
+- The project notes describe a locally built v1.1.1 source snapshot, but that source was not present in the inspected remote branches and was not treated as published code.
+
+## v2.0 implementation added on development branch
+
+- Modular Python package, CLI, SQLite schema and FTS5 retrieval.
+- UTF-8 text extraction, SHA-256 deduplication, investigations, evidence links, notes and timelines.
+- Hash-linked audit events, integrity verification, case exports and database backup.
+- Same-origin local HTTP API and browser workspace.
+- Python tests, C++17 diagnostics companion, CMake/CTest, CI workflow and technical documentation.
+
+## Local verification completed
+
+- Python 3.13 compile check: passed.
+- Python unit and HTTP integration suite: **28 tests passed**.
+- Concurrent duplicate-ingestion test: passed; one record and one audit event were created.
+- Tamper-detection tests for evidence and audit rows: passed.
+- FTS5 retrieval and fallback retrieval tests: passed.
+- HTTP tests: health, evidence ingestion, search, case workflow, export, Host/Origin rejection and request-size limit passed.
+- CMake Release configuration and C++17 build: passed.
+- CTest: **1 of 1 tests passed**.
+- C++ diagnostics version and self-test commands: passed.
+- Browser JavaScript syntax check: passed using Node.js.
+- Python wheel build: passed; package archive contains browser HTML, CSS and JavaScript assets.
+- Fresh temporary-workspace CLI smoke test: init, file ingestion, ranked search, integrity verification and SQLite backup passed.
+- No third-party runtime dependencies are declared. A separate vulnerability scanner has not been run.
+
+## Publication and hosted verification
+
+- Development branch `feat/seek-evidence-workspace-v2` was created from the inspected `main` head.
+- GitHub Actions results remain pending until the source commits are pushed and the workflow runs.
+- Direct `git ls-remote` from the execution container fails because `github.com` DNS resolution is unavailable. The authenticated GitHub integration remains available for repository API operations.
+- No production deployment was attempted; SEEK remains local-first and no deployment host or credentials are configured.
+
+## Historical handoff log (2026-12-24)
+
+The following is preserved from the previous progress log as historical context. Its local v1.1.1 source snapshot was not present on either remote branch inspected on 2026-12-28 and is not included in the v2.0 verification claims above.
+
+### Previously recorded local work
 
 - Confirmed repository identity, public visibility, default branch `main`, and connected account admin/push permissions.
 - Preserved the original commit `94434de51603c94531cf4bf010eeb579b3a8f512` on branch [`backup-before-agent`](https://github.com/ATULPANDEYIITR/SEEK_Evidence_Retrieval_and_Investigation_Search_Engine/tree/backup-before-agent).
 - Inspected all five original tracked files, repository history, issues, pull requests, and workflow configuration. The initial application had no tests or CI.
 - Published the delivery plan and progress log to `main` in `f3fc02a2c4d703befd686f9ebef2094fda900382`, then published a progress-only update in `c7a25293705d46d9c54c1fb487bf29057b8ea1b8`.
 - Built a local-first SEEK application source snapshot, version `1.1.1`, containing Python/SQLite evidence storage, ingestion and ranked search, a same-origin HTTP API, responsive browser workspace, investigation casework, C++17 diagnostics companion, tests, CI configuration, and operator/security documentation.
-- Advanced casework includes typed append-only notes, note fingerprints, chronological timelines, case-scoped ZIP exports, package manifest/checksum verification, evidence and note integrity checks, and consistent SQLite online backups.
-- Added database-level append-only protections for notes and audit events, schema upgrade coverage, request/Host/origin validation, loopback-only server binding, bounded requests, and safe handling of untrusted evidence text.
-- Rebuilt and validated the source package. The handoff archive contains 38 files and passed ZIP integrity validation:
-  `SEEK_Evidence_Retrieval_and_Investigation_Search_Engine_v1.1.1_source.zip`.
+- Advanced casework was described as including typed append-only notes, note fingerprints, chronological timelines, case-scoped ZIP exports, package manifest/checksum verification, evidence and note integrity checks, and consistent SQLite online backups.
+- Database-level append-only protections, schema upgrade coverage, request/Host/origin validation, loopback-only server binding, bounded requests and safe untrusted-evidence rendering were recorded.
+- The prior local log reported 47 Python tests passing, a C++17 release build passing, 2 CTest cases passing, Python compile checks, JavaScript syntax checks, a wheel build and fresh-workspace smoke tests.
+- It also recorded that Ruff and pip-audit could not be installed offline, Chromium browser automation was blocked, and the shared runtime had an unrelated preinstalled `moviepy`/Pillow conflict.
+- The prior log explicitly stated that the v1.1.1 source archive had not been published to GitHub and that no release tag or deployment had been created.
 
-## Latest local verification
+### Historical limitations noted at that time
 
-- Python unit/integration suite: **47 tests passed**.
-- CMake C++17 release build: passed.
-- CTest: **2 of 2 tests passed**.
-- Python compile check: passed.
-- Browser JavaScript syntax check: passed.
-- Python wheel build: passed; wheel contains the browser assets.
-- Clean install from the built wheel in a temporary environment: passed.
-- Fresh-workspace smoke tests: initialization, ingestion, ranked search, audit/evidence/note verification, HTTP health and homepage routes, case note/timeline/export workflows, package verification, and database backup all passed.
-- Package ZIP integrity: passed.
-- No likely credentials detected in the local source scan.
-
-## Decisions
-
-- Keep SEEK local-first and single-operator by default. It has no cloud services, telemetry, external connectors, or paid runtime dependencies.
-- Use Python standard library and SQLite. PDF extraction is optional via the `pdf` extra.
-- Bind the server to `127.0.0.1` by default.
-- Retain the C++17 companion as a diagnostics utility; the Python application provides the product functionality.
-- The SHA-256 evidence fingerprint covers normalized extracted text, not original file bytes. The audit database is not an external immutable ledger or a certified chain-of-custody service.
-- Preserve the original repository state on a backup branch. No backup tag is claimed because tag creation is not exposed by the current GitHub integration.
-
-## Pending
-
-- [ ] Publish the full v1.1.1 application source tree to `main`.
-- [ ] Run GitHub Actions on the published source and resolve any hosted CI findings.
-- [ ] Perform a fresh clone/install/build/test/run from GitHub after publication.
-- [ ] Create a release tag if/when tag-creation functionality is available and remote CI passes.
-- [ ] Consider deployment only if a pre-existing, suitable deployment configuration and credentials are available. The current product is intentionally local-first.
-
-## Blockers and limitations
-
-- The execution container cannot resolve `github.com`, so a fresh `git clone` and normal `git push` cannot be performed.
-- The authenticated GitHub API can create objects, but exact byte-for-byte transfer of the complete local source tree through the available session interface was not reliable: several manually transcribed blobs failed their expected Git SHA checks. Those mismatched objects were not added to a commit. No unverified application source was committed.
-- Therefore, GitHub `main` still contains planning/progress documentation only; v1.1.1 is available as a locally verified source archive, not as a published GitHub application.
-- Ruff and pip-audit could not be installed in the offline environment because PyPI DNS resolution failed. They are configured in the source CI workflow, but have not run on GitHub.
-- The shared runtime's global `pip check` reports an unrelated preinstalled `moviepy`/Pillow version conflict. SEEK itself has no Pillow runtime dependency.
-- Chromium browser automation is blocked by the execution environment's browser policy, so a visual browser screenshot test was not completed. Static JavaScript syntax and HTTP/API acceptance tests passed.
-- No deployment provider/credentials are configured. No deployment or paid resource was created.
-
-## Current GitHub state
-
-- `main`: planning/progress documentation only. The current branch head is the commit that records this progress update; read the branch head directly rather than keeping a self-referential SHA in this file.
-- `backup-before-agent`: original commit `94434de51603c94531cf4bf010eeb579b3a8f512`.
-- No application source commit, release tag, or deployment has been published.
+- The prior session reported that GitHub DNS was unavailable to its execution container and that manual blob transfer failed Git SHA checks, so it did not commit unverified application source.
+- No external data connectors, user accounts, cloud hosting, collaborative access or legal/evidentiary certification were included in that earlier local snapshot.
+- The historical v1.1.1 results above are retained as earlier notes, not independently re-run or adopted as evidence for this v2.0 source tree.
